@@ -23,7 +23,7 @@ import {
 export const SchemesPage: React.FC = () => {
   const [selectedType, setSelectedType] = useState<string>('all');
   const [acreageFilter, setAcreageFilter] = useState<string>('');
-  const [stateFilter, setStateFilter] = useState<string>('Maharashtra');
+  const [stateFilter, setStateFilter] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedScheme, setSelectedScheme] = useState<any>(null);
 
@@ -72,17 +72,17 @@ export const SchemesPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#2B6CB0]">
-            <Landmark className="w-4 h-4 text-[#2B6CB0]" /> Official Govt Agriculture & Subsidy Portal
+            <Landmark className="w-4 h-4 text-[#2B6CB0]" /> Kenya Agriculture Information & Support
           </div>
-          <h1 className="text-3xl font-black text-[#2C2825] mt-1">Government Schemes & Direct Subsidies</h1>
+          <h1 className="text-3xl font-black text-[#2C2825] mt-1">Agricultural Programmes & Resources</h1>
           <p className="text-sm font-semibold text-[#6C665D]">
-            Explore 16+ active central & state government financial subsidies, crop insurance, solar grants, and helpline advisories.
+            Find official Kenyan agricultural institutions, farmer support programmes, research services and advisory resources.
           </p>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
           <div className="px-3 py-1.5 rounded-xl bg-[#E8F5E9] border border-emerald-300 text-[#2E6F40] text-xs font-extrabold flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-[#2E6F40]" /> 100% Verified Govt Portals
+            <Sparkles className="w-4 h-4 text-[#2E6F40]" /> Official Agriculture Resources
           </div>
         </div>
       </div>
@@ -102,13 +102,13 @@ export const SchemesPage: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div className="sm:col-span-2">
             <label className="text-xs font-bold text-[#6C665D] uppercase tracking-wider pl-1 mb-1 block">
-              Search Schemes by Keyword
+              Search Kenyan Agriculture Resources
             </label>
             <div className="relative">
               <Search className="w-4 h-4 absolute left-3 top-3 text-[#6C665D]" />
               <input
                 type="text"
-                placeholder="Search by scheme name, subsidy, solar, drip, Punjab..."
+                placeholder="Search by scheme name, subsidy, solar, drip, Nakuru..."
                 className="clay-input pl-9"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -135,25 +135,25 @@ export const SchemesPage: React.FC = () => {
 
           <div>
             <label className="text-xs font-bold text-[#6C665D] uppercase tracking-wider pl-1 mb-1 block">
-              Target State / Region
+              Target County
             </label>
             <select
               className="clay-input"
               value={stateFilter}
               onChange={(e) => setStateFilter(e.target.value)}
             >
-              <option value="Maharashtra">Maharashtra (Priority Focus)</option>
-              <option value="All">All States (National)</option>
-              <option value="Punjab">Punjab</option>
-              <option value="Haryana">Haryana</option>
-              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Maharashtra">All Counties</option>
+              <option value="All">All Counties</option>
+              <option value="Nakuru">Nakuru</option>
+              <option value="Kirinyaga">Kirinyaga</option>
+              <option value="Uasin Gishu">Uasin Gishu</option>
             </select>
           </div>
         </div>
 
         <div className="pt-2 flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-extrabold text-[#6C665D]">Quick Filter Tags:</span>
-          {['PM-KISAN', 'PMFBY', 'Solar Pump', 'Micro-Irrigation', 'Happy Seeder', 'KCC Loan', 'Soil Health'].map((tag) => (
+          {['KALRO', 'AFA', 'Fertilizer Subsidy', 'Soil Testing', 'Agricultural Extension', 'NAVCDP', 'KAMIS'].map((tag) => (
             <button
               key={tag}
               onClick={() => setSearchQuery(searchQuery === tag ? '' : tag)}
@@ -171,7 +171,7 @@ export const SchemesPage: React.FC = () => {
 
       {/* Schemes Grid */}
       {isLoading ? (
-        <div className="py-12 text-center text-xs text-[#6C665D]">Loading official government scheme portal data...</div>
+        <div className="py-12 text-center text-xs text-[#6C665D]">Loading agricultural programmes and resources...</div>
       ) : filteredSchemes.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredSchemes.map((scheme: any) => (
@@ -183,7 +183,7 @@ export const SchemesPage: React.FC = () => {
                   </span>
 
                   <span className="text-[10px] font-extrabold text-[#6C665D] bg-[#FAF8F5] px-2 py-0.5 rounded-md border border-[#E5E0D8]">
-                    Target State: {scheme.target_state}
+                    Target County: {scheme.target_state}
                   </span>
                 </div>
 
@@ -246,7 +246,7 @@ export const SchemesPage: React.FC = () => {
         <ClayCard className="p-12 text-center text-xs text-[#6C665D] space-y-3">
           <HelpCircle className="w-8 h-8 text-[#6C665D] mx-auto" />
           <p className="font-extrabold text-[#2C2825] text-sm">No matching government schemes found for your current filter.</p>
-          <p>Try resetting the search query or changing the state / category filter options.</p>
+          <p>Try resetting the search query or changing the county / category filter options.</p>
           <ClayButton
             variant="outline"
             size="sm"
@@ -294,9 +294,9 @@ export const SchemesPage: React.FC = () => {
                 <FileText className="w-4 h-4 text-[#2E6F40]" /> Mandatory Documents Required for Application
               </h5>
               <ul className="space-y-1 pl-5 list-disc text-[#6C665D]">
-                <li>Aadhaar Card linked with active mobile number</li>
-                <li>Land Possession Certificate / Patta / Khatauni Land Record Document</li>
-                <li>Bank Passbook details (IFSC Code & Account Number for DBT Direct Benefit Transfer)</li>
+                <li>National ID and an active mobile number</li>
+                <li>Relevant land ownership or land-use records, where required</li>
+                <li>Bank Passbook details (Bank account details, where required by the programme)</li>
                 <li>Recent passport-size photograph of farmer</li>
               </ul>
             </div>
@@ -308,7 +308,7 @@ export const SchemesPage: React.FC = () => {
               <ol className="space-y-1 pl-5 list-decimal text-[#6C665D]">
                 <li>Click on the <strong>Official Portal</strong> button below to open the government website.</li>
                 <li>Locate the <strong>New Farmer Registration / Beneficiary Login</strong> section.</li>
-                <li>Enter your 12-digit Aadhaar Number and complete OTP verification.</li>
+                <li>Follow the identity-verification instructions on the relevant official Kenyan service.</li>
                 <li>Upload required land record scans and submit bank account details for direct subsidy credit.</li>
               </ol>
             </div>

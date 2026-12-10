@@ -22,4 +22,4 @@ class Product(models.Model):
     is_deleted = models.BooleanField(default=False)
 
     def __str__(self):
-        return f"{self.name} - ₹{self.price_per_unit}/{self.unit} ({self.stock} in stock)"
+        return f"{self.name} - KSh {self.price_per_unit}/{self.unit} ({self.stock} in stock)"

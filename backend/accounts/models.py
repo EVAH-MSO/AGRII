@@ -1,15 +1,22 @@
+
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+
 
 class CustomUser(AbstractUser):
     ROLE_CHOICES = (
         ('admin', 'Admin'),
         ('manager', 'Manager'),
         ('farmer', 'Farmer'),
+        ('buyer', 'Buyer'),
         ('agronomist', 'Agronomist'),
     )
 
-    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='farmer')
+    role = models.CharField(
+        max_length=20,
+        choices=ROLE_CHOICES,
+        default='farmer'
+    )
     phone = models.CharField(max_length=20, blank=True, null=True)
     address = models.TextField(blank=True, null=True)
     state = models.CharField(max_length=100, blank=True, null=True)

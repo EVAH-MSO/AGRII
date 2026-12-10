@@ -8,7 +8,7 @@ export interface User {
   email: string;
   first_name: string;
   last_name: string;
-  role: 'admin' | 'manager' | 'farmer' | 'agronomist';
+  role: "admin" | "manager" | "farmer" | "buyer" | "agronomist";
   phone?: string;
   state?: string;
   address?: string;

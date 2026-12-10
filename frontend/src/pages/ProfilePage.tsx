@@ -200,7 +200,7 @@ export const ProfilePage: React.FC = () => {
               <ClayInput
                 label="Phone Number"
                 type="tel"
-                placeholder="+91 98765 43210"
+                placeholder="+254 712 345 678"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               />
@@ -209,14 +209,14 @@ export const ProfilePage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <ClayInput
                 label="State / Region"
-                placeholder="e.g. Punjab"
+                placeholder="e.g. Kirinyaga"
                 value={formData.state}
                 onChange={(e) => setFormData({ ...formData, state: e.target.value })}
               />
 
               <ClayInput
                 label="Farm / Residential Address"
-                placeholder="e.g. Village Ludhiana Sector 4"
+                placeholder="e.g. Village Kerugoya, Kirinyaga County"
                 value={formData.address}
                 onChange={(e) => setFormData({ ...formData, address: e.target.value })}
               />

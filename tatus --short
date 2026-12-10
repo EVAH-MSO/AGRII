@@ -1,0 +1,161 @@
+[1mdiff --git a/frontend/src/pages/MarketplacePage.tsx b/frontend/src/pages/MarketplacePage.tsx[m
+[1mindex ba6c53f..0aba625 100644[m
+[1m--- a/frontend/src/pages/MarketplacePage.tsx[m
+[1m+++ b/frontend/src/pages/MarketplacePage.tsx[m
+[36m@@ -1,447 +1,447 @@[m
+[31m-import React, { useState } from 'react';[m
+[31m-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';[m
+[31m-import { marketplaceService } from '../api/marketplaceService';[m
+[31m-import { useAuth } from '../context/AuthContext';[m
+[31m-import { ClayCard } from '../components/ClayCard';[m
+[31m-import { ClayButton } from '../components/ClayButton';[m
+[31m-import { ClayInput } from '../components/ClayInput';[m
+[31m-import { ClayModal } from '../components/ClayModal';[m
+[31m-import { Store, Plus, MapPin, Tag, Phone, Mail, User, Filter, CheckCircle2, MessageSquare } from 'lucide-react';[m
+[31m-import { getCleanImageUrl, getFallbackImage } from '../utils/imageUtils';[m
+[31m-[m
+[31m-export const MarketplacePage: React.FC = () => {[m
+[31m-  const queryClient = useQueryClient();[m
+[31m-  const { user } = useAuth();[m
+[31m-  const [selectedCrop, setSelectedCrop] = useState<string>('All');[m
+[31m-  const [activeTab, setActiveTab] = useState<'all' | 'my_listings'>('all');[m
+[31m-[m
+[31m-  // Modals state[m
+[31m-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);[m
+[31m-  const [inquireModalListing, setInquireModalListing] = useState<any>(null);[m
+[31m-[m
+[31m-  // Form states[m
+[31m-  const [createForm, setCreateForm] = useState({[m
+[31m-    title: '',[m
+[31m-    crop_name: 'Wheat',[m
+[31m-    quantity: 50,[m
+[31m-    unit: 'Quintals',[m
+[31m-    price_per_unit: 2200,[m
+[31m-    location: 'Lasalgaon APMC, Nashik, Maharashtra',[m
+[31m-    description: '',[m
+[31m-    contact_phone: user?.phone || '',[m
+[31m-    image_url: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=80',[m
+[31m-  });[m
+[31m-[m
+[31m-  const [inquirySuccessMsg, setInquirySuccessMsg] = useState('');[m
+[31m-  const [inquiryErrorMsg, setInquiryErrorMsg] = useState('');[m
+[31m-[m
+[31m-  const [inquiryForm, setInquiryForm] = useState({[m
+[31m-    buyer_name: user?.username || '',[m
+[31m-    buyer_contact: user?.email || user?.phone || '',[m
+[31m-    message: 'Hello, I am interested in purchasing this produce batch. Please confirm availability and pickup details.',[m
+[31m-    offered_price: 0,[m
+[31m-  });[m
+[31m-[m
+[31m-  const { data: listingsData, isLoading } = useQuery({[m
+[31m-    queryKey: ['marketplace_listings', selectedCrop, activeTab],[m
+[31m-    queryFn: async () => {[m
+[31m-      return await marketplaceService.getListings({[m
+[31m-        crop: selectedCrop !== 'All' ? selectedCrop : undefined,[m
+[31m-        my_listings: activeTab === 'my_listings',[m
+[31m-      });[m
+[31m-    },[m
+[31m-  });[m
+[31m-[m
+[31m-  const listings = Array.isArray(listingsData) ? listingsData : (listingsData?.results || []);[m
+[31m-[m
+[31m-  const createMutation = useMutation({[m
+[31m-    mutationFn: marketplaceService.createListing,[m
+[31m-    onSuccess: () => {[m
+[31m-      queryClient.invalidateQueries({ queryKey: ['marketplace_listings'] });[m
+[31m-      setIsCreateModalOpen(false);[m
+[31m-    },[m
+[31m-  });[m
+[31m-[m
+[31m-  const deleteMutation = useMutation({[m
+[31m-    mutationFn: marketplaceService.deleteListing,[m
+[31m-    onSuccess: () => {[m
+[31m-      queryClient.invalidateQueries({ queryKey: ['marketplace_listings'] });[m
+[31m-    },[m
+[31m-  });[m
+[31m-[m
+[31m-  const inquireMutation = useMutation({[m
+[31m-    mutationFn: (id: number) => marketplaceService.inquire(id, inquiryForm),[m
+[31m-    onSuccess: () => {[m
+[31m-      setInquireModalListing(null);[m
+[31m-      setInquirySuccessMsg('Your inquiry and offer have been successfully sent to the farmer!');[m
+[31m-      setTimeout(() => setInquirySuccessMsg(''), 6000);[m
+[31m-    },[m
+[31m-    onError: (err: any) => {[m
+[31m-      let msg = 'Failed to send inquiry. Please check your information.';[m
+[31m-      if (typeof err.response?.data === 'string') {[m
+[31m-        msg = 'Server error occurred while submitting inquiry.';[m
+[31m-      } else if (err.response?.data?.detail) {[m
+[31m-        msg = err.response.data.detail;[m
+[31m-      }[m
+[31m-      setInquiryErrorMsg(msg);[m
+[31m-    },[m
+[31m-  });[m
+[31m-[m
+[31m-  return ([m
+[31m-    <div className="space-y-8 pb-16">[m
+[31m-      {/* Header */}[m
+[31m-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">[m
+[31m-        <div>[m
+[31m-          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#9E6B0D]">[m
+[31m-            <Store className="w-4 h-4 text-[#D99B26]" /> Direct Farmer-to-Buyer Marketplace[m
+[31m-          </div>[m
+[31m-          <h1 className="text-3xl font-black text-[#2C2825] mt-1">Produce Marketplace</h1>[m
+[31m-          <p className="text-sm font-semibold text-[#6C665D]">[m
+[31m-            Sell harvested crops directly to bulk buyers, food processors, and wholesale merchants.[m
+[31m-          </p>[m
+[31m-        </div>[m
+[31m-[m
+[31m-        <div className="flex items-center gap-3">[m
+[31m-          <div className="flex bg-[#FAF8F5] p-1 rounded-xl border border-[#E5E0D8]">[m
+[31m-            <button[m
+[31m-              onClick={() => setActiveTab('all')}[m
+[31m-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${[m
+[31m-                activeTab === 'all' ? 'bg-[#2E6F40] text-white shadow-xs' : 'text-[#6C665D]'[m
+[31m-              }`}[m
+[31m-            >[m
+[31m-              Browse All Produce[m
+[31m-            </button>[m
+[31m-            <button[m
+[31m-              onClick={() => setActiveTab('my_listings')}[m
+[31m-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${[m
+[31m-                activeTab === 'my_listings' ? 'bg-[#2E6F40] text-white shadow-xs' : 'text-[#6C665D]'[m
+[31m-              }`}[m
+[31m-            >[m
+[31m-              My Listings[m
+[31m-            </button>[m
+[31m-          </div>[m
+[31m-[m
+[31m-          <ClayButton className="bg-[#2E6F40] hover:bg-[#1E5128]" icon={<Plus className="w-4 h-4" />} onClick={() => setIsCreateModalOpen(true)}>[m
+[31m-            Post Produce Listing[m
+[31m-          </ClayButton>[m
+[31m-        </div>[m
+[31m-      </div>[m
+[31m-[m
+[31m-      {inquirySuccessMsg && ([m
+[31m-        <div className="p-4 rounded-2xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold flex items-center justify-between animate-in fade-in zoom-in-95">[m
+[31m-          <div className="flex items-center gap-2">[m
+[31m-            <CheckCircle2 className="w-5 h-5 text-emerald-700" />[m
+[31m-            <span>{inquirySuccessMsg}</span>[m
+[31m-          </div>[m
+[31m-          <button onClick={() => setInquirySuccessMsg('')} className="text-emerald-700 font-extrabold">✕</button>[m
+[31m-        </div>[m
+[31m-      )}[m
+[31m-[m
+[31m-      {/* Crop Filter Bar */}[m
+[31m-      <ClayCard className="p-4 flex items-center justify-between gap-4">[m
+[31m-        <div className="flex items-center gap-2 text-xs font-bold text-[#6C665D]">[m
+[31m-          <Filter className="w-4 h-4 text-[#2E6F40]" /> Crop Filter:[m
+[31m-        </div>[m
+[31m-[m
+[31m-        <div className="flex flex-wrap gap-2">[m
+[31m-          {['All', 'Wheat', 'Rice', 'Tomato', 'Potato', 'Sugarcane', 'Maize'].map((crop) => ([m
+[31m-            <button[m
+[31m-              key={crop}[m
+[31m-              onClick={() => setSelectedCrop(crop)}[m
+[31m-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${[m
+[31m-                selectedCrop === crop[m
+[31m-                  ? 'bg-[#2E6F40] text-white shadow-xs'[m
+[31m-                  : 'bg-[#FAF8F5] text-[#6C665D] hover:bg-[#EBE7DF]'[m
+[31m-              }`}[m
+[31m-            >[m

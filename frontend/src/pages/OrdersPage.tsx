@@ -57,7 +57,7 @@ export const OrdersPage: React.FC = () => {
 
                 <div className="flex items-center gap-3">
                   <span className="text-base font-black text-[#2B2E28]">
-                    Total: ₹{parseFloat(order.total_amount).toFixed(2)}
+                    Total: KSh {parseFloat(order.total_amount).toFixed(2)}
                   </span>
 
                   {/* Admin / Manager Role status updater */}
@@ -92,7 +92,7 @@ export const OrdersPage: React.FC = () => {
                     <span>
                       {item.quantity}x {item.product?.name}
                     </span>
-                    <span>₹{item.subtotal}</span>
+                    <span>KSh {item.subtotal}</span>
                   </div>
                 ))}
               </div>

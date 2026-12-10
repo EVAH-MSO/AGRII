@@ -108,7 +108,7 @@ export const StorePage: React.FC = () => {
         >
           <ShoppingCart className="w-4 h-4" />
           <span>Cart ({cart.reduce((a, b) => a + b.quantity, 0)})</span>
-          <span className="font-extrabold ml-1">₹{cartTotal.toFixed(2)}</span>
+          <span className="font-extrabold ml-1">KSh {cartTotal.toFixed(2)}</span>
         </button>
       </div>
 
@@ -171,7 +171,7 @@ export const StorePage: React.FC = () => {
 
                   <div className="mt-4 flex items-baseline justify-between">
                     <div>
-                      <span className="text-2xl font-black text-[#2E6F40]">₹{p.price_per_unit}</span>
+                      <span className="text-2xl font-black text-[#2E6F40]">KSh {p.price_per_unit}</span>
                       <span className="text-xs text-[#6C665D] font-semibold"> / {p.unit}</span>
                     </div>
                     <span className="text-xs font-bold text-[#6C665D]">Stock: {p.stock}</span>

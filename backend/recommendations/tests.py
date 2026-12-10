@@ -16,7 +16,7 @@ class RecommendationEngineTestCase(TestCase):
             owner=self.farmer,
             acreage=25.00,
             soil_type='Loamy',
-            location_name='Punjab Zone',
+            location_name='Kirinyaga County',
             latitude=30.9010,
             longitude=75.8573
         )

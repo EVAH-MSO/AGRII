@@ -28,7 +28,7 @@ class MarketplaceListing(models.Model):
         ordering = ['-created_at']
 
     def __str__(self):
-        return f"{self.title} - {self.quantity} {self.unit} @ ₹{self.price_per_unit}/{self.unit} ({self.seller.username})"
+        return f"{self.title} - {self.quantity} {self.unit} @ KSh {self.price_per_unit}/{self.unit} ({self.seller.username})"
 
 
 class ListingInquiry(models.Model):

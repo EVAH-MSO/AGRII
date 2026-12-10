@@ -23,8 +23,8 @@ export const FarmsPage: React.FC = () => {
     acreage: '10.0',
     soil_type: 'Loamy',
     location_name: '',
-    latitude: 30.9010,
-    longitude: 75.8573,
+    latitude: -0.0236,
+    longitude: 37.9062,
   });
 
   // New Soil Test Record Form State
@@ -66,8 +66,8 @@ export const FarmsPage: React.FC = () => {
         acreage: '10.0',
         soil_type: 'Loamy',
         location_name: '',
-        latitude: 30.9010,
-        longitude: 75.8573,
+        latitude: -0.0236,
+        longitude: 37.9062,
       });
     },
     onError: (err: any) => {
@@ -288,7 +288,7 @@ export const FarmsPage: React.FC = () => {
 
           <ClayInput
             label="Location Name"
-            placeholder="e.g. Nashik, Maharashtra"
+            placeholder="e.g. Nakuru, Nakuru County, Kenya"
             value={landForm.location_name}
             onChange={(e) => setLandForm({ ...landForm, location_name: e.target.value })}
             required

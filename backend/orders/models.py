@@ -21,7 +21,7 @@ class Order(models.Model):
     is_deleted = models.BooleanField(default=False)
 
     def __str__(self):
-        return f"Order {self.order_number} - {self.farmer.username} (₹{self.total_amount})"
+        return f"Order {self.order_number} - {self.farmer.username} (KSh {self.total_amount})"
 
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
@@ -31,4 +31,4 @@ class OrderItem(models.Model):
     subtotal = models.DecimalField(max_digits=12, decimal_places=2)
 
     def __str__(self):
-        return f"{self.quantity}x {self.product.name} @ ₹{self.unit_price}"
+        return f"{self.quantity}x {self.product.name} @ KSh {self.unit_price}"

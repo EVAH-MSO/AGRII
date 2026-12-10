@@ -21,7 +21,7 @@ export const CheckoutPage: React.FC = () => {
   });
 
   const [shippingAddress, setShippingAddress] = useState(
-    user?.address || 'Plot 14, Nashik Agricultural Zone, Maharashtra - 422003'
+    user?.address || 'Nakuru Town, Nakuru County, Kenya'
   );
 
   const [error, setError] = useState('');
@@ -112,7 +112,7 @@ export const CheckoutPage: React.FC = () => {
               </div>
               <div>
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-[#6C665D]">Total Paid</span>
-                <span className="font-black text-sm text-[#2E6F40]">₹{Number(placedOrder.total_amount).toFixed(2)}</span>
+                <span className="font-black text-sm text-[#2E6F40]">KSh {Number(placedOrder.total_amount).toFixed(2)}</span>
               </div>
             </div>
 
@@ -122,7 +122,7 @@ export const CheckoutPage: React.FC = () => {
                 {placedOrder.items?.map((item: any) => (
                   <div key={item.id} className="flex justify-between items-center text-[11px]">
                     <span className="font-semibold text-[#2C2825]">{item.product_name} x {item.quantity}</span>
-                    <span className="font-bold text-[#2E6F40]">₹{Number(item.subtotal).toFixed(2)}</span>
+                    <span className="font-bold text-[#2E6F40]">KSh {Number(item.subtotal).toFixed(2)}</span>
                   </div>
                 ))}
               </div>
@@ -206,12 +206,12 @@ export const CheckoutPage: React.FC = () => {
                   <div>
                     <h4 className="font-extrabold text-[#2C2825]">{item.name}</h4>
                     <span className="text-[#6C665D] font-semibold">
-                      {item.quantity} x ₹{item.price_per_unit} / {item.unit}
+                      {item.quantity} x KSh {item.price_per_unit} / {item.unit}
                     </span>
                   </div>
                 </div>
                 <span className="font-black text-[#2E6F40] text-sm shrink-0">
-                  ₹{(item.quantity * item.price_per_unit).toFixed(2)}
+                  KSh {(item.quantity * item.price_per_unit).toFixed(2)}
                 </span>
               </div>
             ))}
@@ -236,7 +236,7 @@ export const CheckoutPage: React.FC = () => {
           <div className="space-y-2 text-xs">
             <div className="flex justify-between">
               <span className="text-[#6C665D] font-semibold">Subtotal:</span>
-              <span className="font-bold text-[#2C2825]">₹{cartTotal.toFixed(2)}</span>
+              <span className="font-bold text-[#2C2825]">KSh {cartTotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-[#6C665D] font-semibold">Delivery Charge:</span>
@@ -244,7 +244,7 @@ export const CheckoutPage: React.FC = () => {
             </div>
             <div className="flex justify-between text-sm font-black pt-2 border-t border-[#E5E0D8]">
               <span>Total Payable:</span>
-              <span className="text-[#2E6F40]">₹{cartTotal.toFixed(2)}</span>
+              <span className="text-[#2E6F40]">KSh {cartTotal.toFixed(2)}</span>
             </div>
           </div>
 

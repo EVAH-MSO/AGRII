@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { apiClient } from '../api/client';
@@ -17,14 +18,16 @@ export const RegisterPage: React.FC = () => {
     first_name: '',
     last_name: '',
     phone: '',
-    state: 'Maharashtra',
+    state: '',
     role: 'farmer',
   });
 
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
@@ -35,23 +38,23 @@ export const RegisterPage: React.FC = () => {
 
     try {
       await apiClient.post('/auth/register/', formData);
-      navigate('/login');
+      navigate('/login', {
+        state: { message: 'Account created successfully. Please sign in.' }
+      });
     } catch (err: any) {
-      let msg = 'Registration failed. Please check inputs.';
-      if (err.response?.data) {
-        if (typeof err.response.data === 'string') {
-          msg = err.response.data;
-        } else if (typeof err.response.data === 'object') {
-          const messages = Object.entries(err.response.data).map(([key, val]) => {
-            const strVal = Array.isArray(val) ? val.join(', ') : String(val);
-            return `${key}: ${strVal}`;
-          });
-          msg = messages.join(' | ');
-        }
-      } else if (err.message) {
-        msg = err.message;
+      const data = err.response?.data;
+
+      if (data && typeof data === 'object') {
+        setError(
+          Object.entries(data)
+            .map(([key, value]) =>
+              `${key}: ${Array.isArray(value) ? value.join(', ') : String(value)}`
+            )
+            .join(' | ')
+        );
+      } else {
+        setError(data || 'Registration failed. Please check your details.');
       }
-      setError(msg);
     } finally {
       setLoading(false);
     }
@@ -64,8 +67,12 @@ export const RegisterPage: React.FC = () => {
           <div className="w-16 h-16 rounded-3xl bg-[#4C7A45] mx-auto flex items-center justify-center text-white shadow-lg mb-4">
             <Sprout className="w-10 h-10" />
           </div>
-          <h1 className="text-3xl font-black text-[#2B2E28] tracking-tight">AgriSense</h1>
-          <p className="text-sm font-semibold text-[#6B6F63] mt-1">Create Your Account</p>
+          <h1 className="text-3xl font-black text-[#2B2E28] tracking-tight">
+            AgriSense
+          </h1>
+          <p className="text-sm font-semibold text-[#6B6F63] mt-1">
+            Create Your Account
+          </p>
         </div>
 
         <ClayCard className="p-8">
@@ -107,12 +114,13 @@ export const RegisterPage: React.FC = () => {
               name="email"
               value={formData.email}
               onChange={handleChange}
+              required
             />
 
             <PasswordInput
               label="Password"
               name="password"
-              placeholder="••••••••"
+              placeholder="At least 6 characters"
               value={formData.password}
               onChange={handleChange}
               required
@@ -125,17 +133,35 @@ export const RegisterPage: React.FC = () => {
                 value={formData.phone}
                 onChange={handleChange}
               />
+
               <div className="flex flex-col gap-1.5 w-full">
                 <label className="text-xs font-semibold text-[#6B6F63] uppercase tracking-wider pl-1">
-                  State / Region
+                  County
                 </label>
                 <input
                   name="state"
                   className="clay-input"
+                  placeholder="e.g. Kirinyaga"
                   value={formData.state}
                   onChange={handleChange}
                 />
               </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-semibold text-[#6B6F63] uppercase tracking-wider pl-1">
+                Account Type
+              </label>
+              <select
+                name="role"
+                value={formData.role}
+                onChange={handleChange}
+                className="clay-input"
+                required
+              >
+                <option value="farmer">Farmer – Sell agricultural produce</option>
+                <option value="buyer">Buyer – Find and purchase produce</option>
+              </select>
             </div>
 
             <ClayButton
@@ -144,7 +170,7 @@ export const RegisterPage: React.FC = () => {
               disabled={loading}
               icon={<UserPlus className="w-4 h-4" />}
             >
-              {loading ? 'Creating Account...' : 'Register'}
+              {loading ? 'Creating Account...' : 'Create Account'}
             </ClayButton>
 
             <div className="text-center pt-2 text-xs text-[#6B6F63]">

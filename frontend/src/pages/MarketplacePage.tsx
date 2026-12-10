@@ -24,9 +24,9 @@ export const MarketplacePage: React.FC = () => {
     title: '',
     crop_name: 'Wheat',
     quantity: 50,
-    unit: 'Quintals',
-    price_per_unit: 2200,
-    location: 'Lasalgaon APMC, Nashik, Maharashtra',
+    unit: 'Kg',
+    price_per_unit: 0,
+    location: 'Nakuru, Nakuru County, Kenya',
     description: '',
     contact_phone: user?.phone || '',
     image_url: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=80',
@@ -178,7 +178,7 @@ export const MarketplacePage: React.FC = () => {
                     }}
                   />
                   <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-xs font-black text-[#2C2825] shadow-xs border border-[#E5E0D8]">
-                    ₹{listing.price_per_unit} / {listing.unit}
+                    KSh {listing.price_per_unit} / {listing.unit}
                   </div>
                   <div className="absolute bottom-3 left-3 bg-[#2E6F40]/90 text-white backdrop-blur-md px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
                     {listing.crop_name}
@@ -293,7 +293,7 @@ export const MarketplacePage: React.FC = () => {
             </div>
 
             <ClayInput
-              label="Location / Mandi Zone"
+              label="Location / Market"
               value={createForm.location}
               onChange={(e) => setCreateForm({ ...createForm, location: e.target.value })}
               required
@@ -324,7 +324,7 @@ export const MarketplacePage: React.FC = () => {
               </select>
             </div>
             <ClayInput
-              label="Price / Unit (₹)"
+              label="Price / Unit (KSh )"
               type="number"
               value={createForm.price_per_unit}
               onChange={(e) => setCreateForm({ ...createForm, price_per_unit: parseFloat(e.target.value) || 0 })}
@@ -394,7 +394,7 @@ export const MarketplacePage: React.FC = () => {
               </div>
               <div className="flex justify-between">
                 <span className="text-[#6C665D] font-semibold">Listed Price:</span>
-                <span className="font-bold text-[#2E6F40]">₹{inquireModalListing.price_per_unit} / {inquireModalListing.unit}</span>
+                <span className="font-bold text-[#2E6F40]">KSh {inquireModalListing.price_per_unit} / {inquireModalListing.unit}</span>
               </div>
             </div>
 
@@ -413,7 +413,7 @@ export const MarketplacePage: React.FC = () => {
             />
 
             <ClayInput
-              label="Offered Price (₹ / unit)"
+              label="Offered Price (KSh  / unit)"
               type="number"
               value={inquiryForm.offered_price}
               onChange={(e) => setInquiryForm({ ...inquiryForm, offered_price: parseFloat(e.target.value) || 0 })}

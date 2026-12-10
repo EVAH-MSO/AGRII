@@ -30,25 +30,40 @@ export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const profileMenuRef = useRef<HTMLDivElement>(null);
 
-  const navLinks = [
-    { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { path: '/farms', label: 'Land & Soil', icon: Map },
-    { path: '/quick-recommendation', label: 'Quick AI', icon: Sprout },
-    { path: '/disease-detection', label: 'Disease AI', icon: Activity },
-    { path: '/marketplace', label: 'Marketplace', icon: Store },
-    { path: '/store', label: 'Agri Store', icon: ShoppingBag },
-    { path: '/schemes', label: 'Gov Schemes', icon: Landmark },
-  ];
+  
+const navLinks =
+  user?.role === "buyer"
+    ? [
+        { path: "/marketplace", label: "Marketplace", icon: Store },
+        { path: "/orders", label: "My Orders", icon: ShoppingBasket },
+        { path: "/profile", label: "My Profile", icon: UserIcon },
+      ]
+    : [
+        { path: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+        { path: "/farms", label: "Land & Soil", icon: Map },
+        { path: "/quick-recommendation", label: "Quick AI", icon: Sprout },
+        { path: "/disease-detection", label: "Disease AI", icon: Activity },
+        { path: "/marketplace", label: "Marketplace", icon: Store },
+        { path: "/store", label: "Agri Store", icon: ShoppingBag },
+        { path: "/schemes", label: "Gov Schemes", icon: Landmark },
+      ];
 
-  if (user?.role === 'admin' || user?.role === 'manager') {
-    navLinks.push({ path: '/admin-panel', label: 'Admin Control', icon: ShieldAlert });
-  }
+if (user?.role === "admin" || user?.role === "manager") {
+  navLinks.push({
+    path: "/admin-panel",
+    label: "Admin Control",
+    icon: ShieldAlert,
+  });
+}
+
+
 
   const roleColorMap: Record<string, string> = {
-    admin: 'bg-purple-100 text-purple-800 border-purple-300',
-    manager: 'bg-blue-100 text-blue-800 border-blue-300',
-    agronomist: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-    farmer: 'bg-amber-100 text-amber-900 border-amber-300',
+    admin: "bg-purple-100 text-purple-800 border-purple-300",
+    manager: "bg-blue-100 text-blue-800 border-blue-300",
+    buyer: "bg-green-100 text-green-800 border-green-300",
+    agronomist: "bg-emerald-100 text-emerald-800 border-emerald-300",
+    farmer: "bg-amber-100 text-amber-900 border-amber-300",
   };
 
   // Close dropdown on outside click

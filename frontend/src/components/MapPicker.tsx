@@ -31,7 +31,7 @@ const LocationMarker: React.FC<{
 };
 
 export const MapPicker: React.FC<MapPickerProps> = ({ latitude, longitude, onLocationSelect }) => {
-  const defaultPos: [number, number] = [latitude || 20.5937, longitude || 78.9629]; // Default to India center
+  const defaultPos: [number, number] = [latitude || -0.0236, longitude || 37.9062]; // Default to Kenya center
 
   return (
     <div className="w-full h-64 rounded-2xl overflow-hidden shadow-inner border border-[#E2DDD3]">

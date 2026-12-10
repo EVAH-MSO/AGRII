@@ -40,7 +40,7 @@ class Command(BaseCommand):
 
         farmer_user, _ = User.objects.get_or_create(
             username='om',
-            defaults={'email': 'om@farmer.org', 'role': 'farmer', 'first_name': 'Om', 'last_name': 'Patel', 'phone': '+91 9876543210', 'address': 'Farm Block 4, Agrisense Zone', 'state': 'Punjab'}
+            defaults={'email': 'om@farmer.org', 'role': 'farmer', 'first_name': 'Om', 'last_name': 'Patel', 'phone': '+254 712 345 678', 'address': 'Farm Block 4, Agrisense Zone', 'state': 'Punjab'}
         )
         farmer_user.set_password('farmer123')
         farmer_user.save()
@@ -73,7 +73,7 @@ class Command(BaseCommand):
                 'owner': farmer_user,
                 'acreage': 25.00,
                 'soil_type': 'Loamy',
-                'location_name': 'Punjab Agrisense Zone',
+                'location_name': 'Kirinyaga Agricultural Zone',
                 'latitude': 30.9010,
                 'longitude': 75.8573,
             }
@@ -84,7 +84,7 @@ class Command(BaseCommand):
             defaults={
                 'land': land,
                 'sample_date': date(2026, 8, 1),
-                'tested_by': 'Punjab Central Soil Testing Lab',
+                'tested_by': 'Kirinyaga Agricultural Soil Testing Centre',
                 'ph': 6.5,
                 'nitrogen': 240.0,
                 'phosphorus': 14.0,
@@ -136,10 +136,10 @@ class Command(BaseCommand):
                 'quantity': 60.00,
                 'unit': 'Quintals',
                 'price_per_unit': 2450.00,
-                'location': 'Ludhiana, Punjab',
+                'location': 'Kirinyaga County, Kenya',
                 'description': 'Sun-dried premium grade Sharbati wheat, harvested directly from Green Fields Parcel A. High gluten content.',
                 'image_url': 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=80',
-                'contact_phone': '+91 9876543210'
+                'contact_phone': '+254 712 345 678'
             },
             {
                 'title': 'Organic Basmati Paddy Rice',
@@ -147,10 +147,10 @@ class Command(BaseCommand):
                 'quantity': 100.00,
                 'unit': 'Quintals',
                 'price_per_unit': 3850.00,
-                'location': 'Karnal, Haryana',
+                'location': 'Nakuru County, Kenya',
                 'description': 'Aromatic 1121 Extra Long Grain Basmati Rice. Chemical-free organic cultivation.',
                 'image_url': 'https://images.unsplash.com/photo-1536657464919-892534f60d6e?auto=format&fit=crop&w=600&q=80',
-                'contact_phone': '+91 9876543210'
+                'contact_phone': '+254 712 345 678'
             },
             {
                 'title': 'Fresh Farm Red Tomatoes',
@@ -158,10 +158,10 @@ class Command(BaseCommand):
                 'quantity': 35.00,
                 'unit': 'Quintals',
                 'price_per_unit': 1800.00,
-                'location': 'Jalandhar, Punjab',
+                'location': 'Meru County, Kenya',
                 'description': 'Grade-A firm ripe red tomatoes ready for bulk market distribution.',
                 'image_url': 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80',
-                'contact_phone': '+91 9876543210'
+                'contact_phone': '+254 712 345 678'
             }
         ]
 

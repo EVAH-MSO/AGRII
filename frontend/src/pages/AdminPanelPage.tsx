@@ -27,7 +27,7 @@ import {
   TrendingUp,
   Users,
   AlertTriangle,
-  IndianRupee,
+  Banknote,
   Activity,
   Store,
   ShoppingBag,
@@ -80,7 +80,7 @@ export const AdminPanelPage: React.FC = () => {
     quantity: 50,
     unit: 'Quintals',
     price_per_unit: 2200,
-    location: 'Lasalgaon, Nashik, Maharashtra',
+    location: 'Nakuru, Nakuru County, Kenya',
     description: '',
   });
 
@@ -220,7 +220,7 @@ export const AdminPanelPage: React.FC = () => {
         quantity: 50,
         unit: 'Quintals',
         price_per_unit: 2200,
-        location: 'Ludhiana, Punjab',
+        location: 'Kirinyaga County, Kenya',
         description: '',
       });
     },
@@ -366,11 +366,11 @@ export const AdminPanelPage: React.FC = () => {
 
             <ClayCard className="p-5 flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-[#2E6F40] flex items-center justify-center shrink-0">
-                <IndianRupee className="w-6 h-6" />
+                <Banknote className="w-6 h-6" />
               </div>
               <div>
                 <span className="text-[10px] font-extrabold text-[#6C665D] uppercase">E-Commerce Revenue</span>
-                <h3 className="text-2xl font-black text-[#2C2825]">₹{analytics.total_revenue?.toFixed(2)}</h3>
+                <h3 className="text-2xl font-black text-[#2C2825]">KSh {analytics.total_revenue?.toFixed(2)}</h3>
               </div>
             </ClayCard>
 
@@ -597,7 +597,7 @@ export const AdminPanelPage: React.FC = () => {
                           {farmerDetail.orders.map((ord: any) => (
                             <div key={ord.id} className="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8] flex items-center justify-between">
                               <span className="font-bold">{ord.order_number}</span>
-                              <span className="font-black text-[#2E6F40]">₹{ord.total_amount}</span>
+                              <span className="font-black text-[#2E6F40]">KSh {ord.total_amount}</span>
                               <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-blue-100 text-blue-800">{ord.status}</span>
                             </div>
                           ))}
@@ -658,7 +658,7 @@ export const AdminPanelPage: React.FC = () => {
                     <td className="p-3 font-extrabold text-[#2C2825]">{item.title}</td>
                     <td className="p-3 font-semibold text-[#6C665D]">@{item.seller_name}</td>
                     <td className="p-3 font-bold text-[#2E6F40]">{item.crop_name} ({item.quantity} {item.unit})</td>
-                    <td className="p-3 font-black text-[#2C2825]">₹{item.price_per_unit}/{item.unit}</td>
+                    <td className="p-3 font-black text-[#2C2825]">KSh {item.price_per_unit}/{item.unit}</td>
                     <td className="p-3 text-[#6C665D]">{item.location}</td>
                     <td className="p-3">
                       {item.is_deleted ? (
@@ -740,7 +740,7 @@ export const AdminPanelPage: React.FC = () => {
                       <input
                         type="text"
                         className="clay-input text-xs"
-                        placeholder="e.g. Lasalgaon, Nashik, Maharashtra"
+                        placeholder="e.g. Nakuru, Nakuru County, Kenya"
                         value={newProduce.location}
                         onChange={(e) => setNewProduce({ ...newProduce, location: e.target.value })}
                       />
@@ -767,7 +767,7 @@ export const AdminPanelPage: React.FC = () => {
                       </select>
                     </div>
                     <ClayInput
-                      label="Price / Unit (₹)"
+                      label="Price / Unit (KSh )"
                       type="number"
                       value={newProduce.price_per_unit}
                       onChange={(e) => setNewProduce({ ...newProduce, price_per_unit: Number(e.target.value) })}
@@ -841,7 +841,7 @@ export const AdminPanelPage: React.FC = () => {
                   <tr key={p.id} className="hover:bg-[#FAF8F5]/80 transition-colors">
                     <td className="p-3 font-extrabold text-[#2C2825]">{p.name}</td>
                     <td className="p-3 font-semibold text-[#6C665D]">{p.category}</td>
-                    <td className="p-3 font-black text-[#2E6F40]">₹{p.price_per_unit}</td>
+                    <td className="p-3 font-black text-[#2E6F40]">KSh {p.price_per_unit}</td>
                     <td className="p-3">
                       <div className="flex items-center gap-2">
                         <span className="font-extrabold text-sm">{p.stock} units</span>
@@ -947,7 +947,7 @@ export const AdminPanelPage: React.FC = () => {
 
                   <div className="grid grid-cols-3 gap-3">
                     <ClayInput
-                      label="Price per Unit (₹)"
+                      label="Price per Unit (KSh )"
                       type="number"
                       value={newProduct.price_per_unit}
                       onChange={(e) => setNewProduct({ ...newProduct, price_per_unit: Number(e.target.value) })}
@@ -1095,7 +1095,7 @@ export const AdminPanelPage: React.FC = () => {
 
                   <div className="grid grid-cols-2 gap-3">
                     <ClayInput
-                      label="Price per Unit (₹)"
+                      label="Price per Unit (KSh )"
                       type="number"
                       value={editingProduct.price_per_unit}
                       onChange={(e) => setEditingProduct({ ...editingProduct, price_per_unit: Number(e.target.value) })}

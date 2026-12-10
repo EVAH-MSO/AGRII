@@ -412,7 +412,7 @@ export const DashboardPage: React.FC = () => {
               </div>
               <div>
                 <h4 className="font-extrabold text-[#2C2825] text-base">Gov Portals</h4>
-                <p className="text-xs text-[#6C665D] font-semibold">e-NAM & PM-KISAN</p>
+                <p className="text-xs text-[#6C665D] font-semibold">KALRO & AFA</p>
               </div>
             </div>
             <ArrowRight className="w-5 h-5 text-[#6C665D] shrink-0" />
